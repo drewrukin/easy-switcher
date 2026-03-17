@@ -42,10 +42,10 @@ bool Config::get_int(const std::string &section, const std::string &key, int &ou
     out = def;
 
     auto s = data.find(section);
-    if (s == data.end()) return false;
+    if (s == data.end()) return true;
 
     auto k = s->second.find(key);
-    if (k == s->second.end()) return false;
+    if (k == s->second.end()) return true;
 
     try {
         const std::string &val = k->second;
@@ -64,10 +64,10 @@ bool Config::get_int(const std::string &section, const std::string &key, int &ou
 bool Config::get_double(const std::string &section, const std::string &key, double &out, double def) const {
     out = def;
     auto s = data.find(section);
-    if (s == data.end()) return false;
+    if (s == data.end()) return true;
 
     auto k = s->second.find(key);
-    if (k == s->second.end()) return false;
+    if (k == s->second.end()) return true;
 
     try {
         const std::string &val = k->second;
@@ -86,34 +86,32 @@ bool Config::get_string(const std::string &section, const std::string &key, std:
                         const std::string &def) const {
     out = def;
     auto s = data.find(section);
-    if (s != data.end()) {
-        auto k = s->second.find(key);
-        if (k != s->second.end()) {
-            out = k->second;
-            return true;
-        }
-    }
-    return false;
+    if (s == data.end()) return true;
+
+    auto k = s->second.find(key);
+    if (k == s->second.end()) return true;
+
+    out = k->second;
+    return true;
 }
 
 bool Config::get_bool(const std::string &section, const std::string &key, bool &out, bool def) const {
     out = def;
     auto s = data.find(section);
-    if (s != data.end()) {
-        auto k = s->second.find(key);
-        if (k != s->second.end()) {
-            std::string val = k->second;
-            transform(val.begin(), val.end(), val.begin(), ::tolower);
-            if (val == "1" || val == "true") {
-                out = true;
-                return true;
-            }
-            if (val == "0" || val == "false") {
-                out = false;
-                return true;
-            }
-            return false;
-        }
+    if (s == data.end()) return true;
+
+    auto k = s->second.find(key);
+    if (k == s->second.end()) return true;
+
+    std::string val = k->second;
+    transform(val.begin(), val.end(), val.begin(), ::tolower);
+    if (val == "1" || val == "true") {
+        out = true;
+        return true;
+    }
+    if (val == "0" || val == "false") {
+        out = false;
+        return true;
     }
     return false;
 }
