@@ -282,6 +282,10 @@ std::vector<KeyEvent> Converter::convert(Action action) const {
         }
     }
 
+    // guarantee shift release to prevent stuck modifier keys
+    result.push_back({KEY_LEFTSHIFT, K_UP});
+    result.push_back({KEY_RIGHTSHIFT, K_UP});
+
     return result;
 }
 
