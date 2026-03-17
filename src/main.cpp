@@ -67,7 +67,12 @@ void device_handler(int watcher_fd) {
 
     while (manager.fetch(path, connected)) {
         if (connected) {
-            int device_fd = reader.add_device(path);
+            int device_fd = -1;
+            for (int attempt = 0; attempt < 3; ++attempt) {
+                device_fd = reader.add_device(path);
+                if (device_fd != -1) break;
+                usleep(100 * 1000);
+            }
             if (device_fd != -1) {
                 if (!loop.add_handler(device_fd, input_handler)) {
                     std::cerr << loop.err << std::endl;
