@@ -1,6 +1,8 @@
 #include "VirtualKeyboard.h"
 
+#include <chrono>
 #include <cstring>
+#include <thread>
 #include <unistd.h>
 
 VirtualKeyboard::VirtualKeyboard() : dev_(nullptr), uidev_(nullptr) {}
@@ -45,7 +47,7 @@ bool VirtualKeyboard::init() {
         if (node && access(node, F_OK) == 0) {
             return true;
         }
-        usleep(100 * 1000); // 100 ms
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
     err = "Timed out waiting for virtual keyboard to be ready";
@@ -69,5 +71,5 @@ void VirtualKeyboard::emit_key(int code, int value) {
     libevdev_uinput_write_event(uidev_, EV_KEY, code, value);
     libevdev_uinput_write_event(uidev_, EV_SYN, SYN_REPORT, 0);
 
-    usleep(delay * 1000);
+    std::this_thread::sleep_for(std::chrono::milliseconds(delay));
 }

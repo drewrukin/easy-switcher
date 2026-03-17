@@ -1,6 +1,5 @@
 #include "Config.h"
 
-#include <cstring>
 #include <fstream>
 #include <regex>
 
@@ -9,7 +8,7 @@ bool Config::open(const std::string &path) {
 
     std::ifstream file(path);
     if (!file.is_open()) {
-        err = "Failed to open " + path + ": " + std::string(strerror(errno));
+        err = "Failed to open " + path;
         return false;
     }
 

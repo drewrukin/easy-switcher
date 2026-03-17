@@ -125,6 +125,6 @@ bool EventLoop::run(int timeout_ms) {
 void EventLoop::stop() {
     if (stop_command_fd_ != -1) {
         uint64_t flag = 1;
-        write(stop_command_fd_, &flag, sizeof(flag));
+        (void)write(stop_command_fd_, &flag, sizeof(flag));
     }
 }
